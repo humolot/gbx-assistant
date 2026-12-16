@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="docs/images/logo.png" width="96" alt="GBX Assistant logo">
 </p>
 
@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="README.pt-BR.md">PortuguÃªs</a> Â·
-  <a href="#features">Features</a> Â·
-  <a href="#getting-started">Getting started</a> Â·
-  <a href="#how-it-works">How it works</a> Â·
+  <a href="README.pt-BR.md">Português</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#how-it-works">How it works</a> ·
   <a href="#privacy-and-safety">Privacy and safety</a>
 </p>
 
@@ -74,15 +74,15 @@ The tray icon menu has Talk, Pause/Resume, Stop, Settings and a state preview.
 
 ```
 Prompt (text or voice)
-   â”‚
-   â–¼
-Screenshot of the active monitor â”€â”€â–º Claude (computer_toolset_20260801)
-   â–²                                     â”‚
-   â”‚                                     â–¼
-   â””â”€â”€â”€â”€â”€â”€â”€â”€ result â—„â”€â”€ clicks, typing, keys, scroll, zoom (SendInput)
+   │
+   ▼
+Screenshot of the active monitor ──► Claude (computer_toolset_20260801)
+   ▲                                     │
+   │                                     ▼
+   └──────── result ◄── clicks, typing, keys, scroll, zoom (SendInput)
 ```
 
-- Screenshots are resized to at most 1280Ã—800 and mapped back to physical pixels, per monitor.
+- Screenshots are resized to at most 1280×800 and mapped back to physical pixels, per monitor.
 - Only the newest screenshots stay in the history to keep requests small and fast.
 - Extra tools: `request_confirmation`, `point_at` and `switch_monitor`.
 
@@ -129,6 +129,6 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) Â© GBX Studios â€“ Panama
+[MIT](LICENSE) © GBX Studios – Panama
 
 GBX Assistant is an independent project. It is not affiliated with or endorsed by Anthropic or OpenAI.

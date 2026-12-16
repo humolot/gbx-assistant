@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="docs/images/logo.png" width="96" alt="Logo do GBX Assistant">
 </p>
 
@@ -15,17 +15,17 @@
 
 ## Recursos
 
-- **Agente de tela**: vÃª a tela e clica, digita, rola e usa atalhos por vocÃª, com o computer use do Claude.
-- **Voz**: aperte <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> e fale. A transcriÃ§Ã£o roda no seu PC com Whisper; as respostas podem ser faladas com as vozes do Windows.
-- **Companheiro animado**: um ponteiro que segue o mouse e mostra o que o agente estÃ¡ fazendo.
+- **Agente de tela**: vê a tela e clica, digita, rola e usa atalhos por você, com o computer use do Claude.
+- **Voz**: aperte <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> e fale. A transcrição roda no seu PC com Whisper; as respostas podem ser faladas com as vozes do Windows.
+- **Companheiro animado**: um ponteiro que segue o mouse e mostra o que o agente está fazendo.
 - **Mostrar em vez de clicar**: pergunte "onde fica...?" e ele aponta o lugar.
-- **AprovaÃ§Ã£o para aÃ§Ãµes sÃ©rias**: enviar, publicar, apagar, comprar, enviar formulÃ¡rios, instalar ou mudar configuraÃ§Ãµes do sistema sempre pede sua confirmaÃ§Ã£o.
-- **VÃ¡rios monitores**: comeÃ§a no monitor do mouse e segue a janela ativa.
-- **Qualquer modelo Claude**: Haiku 5.5 (rÃ¡pido), Sonnet 5.5 ou Opus 5.5, com sua prÃ³pria chave da API.
+- **Aprovação para ações sérias**: enviar, publicar, apagar, comprar, enviar formulários, instalar ou mudar configurações do sistema sempre pede sua confirmação.
+- **Vários monitores**: começa no monitor do mouse e segue a janela ativa.
+- **Qualquer modelo Claude**: Haiku 5.5 (rápido), Sonnet 5.5 ou Opus 5.5, com sua própria chave da API.
 
-## Como comeÃ§ar
+## Como começar
 
-Baixe o zip em [Releases](../../releases), extraia e rode `GBXAssistant.exe` (Windows 10 ou 11, x64). VocÃª precisa de uma [chave da API da Anthropic](https://console.anthropic.com/).
+Baixe o zip em [Releases](../../releases), extraia e rode `GBXAssistant.exe` (Windows 10 ou 11, x64). Você precisa de uma [chave da API da Anthropic](https://console.anthropic.com/).
 
 Para compilar, instale o [.NET 10 SDK](https://dotnet.microsoft.com/download) e rode:
 
@@ -37,7 +37,7 @@ cd gbx-assistant
 
 ## Atalhos
 
-| Atalho | AÃ§Ã£o |
+| Atalho | Ação |
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | Abre ou fecha o painel |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> | Falar |
@@ -46,13 +46,13 @@ cd gbx-assistant
 
 ## Privacidade
 
-- A chave da API fica criptografada (DPAPI) e sÃ³ vai para `api.anthropic.com`.
-- Os prints sÃ³ sÃ£o enviados Ã  API durante uma tarefa e nÃ£o sÃ£o salvos.
-- A voz Ã© gravada e transcrita no seu PC.
+- A chave da API fica criptografada (DPAPI) e só vai para `api.anthropic.com`.
+- Os prints só são enviados à API durante uma tarefa e não são salvos.
+- A voz é gravada e transcrita no seu PC.
 - Sem hook de teclado.
 
-Mais detalhes no [README em inglÃªs](README.md).
+Mais detalhes no [README em inglês](README.md).
 
-## LicenÃ§a
+## Licença
 
-[MIT](LICENSE) Â© GBX Studios â€“ PanamÃ¡. Projeto independente, sem vÃ­nculo com a Anthropic ou a OpenAI.
+[MIT](LICENSE) © GBX Studios – Panamá. Projeto independente, sem vínculo com a Anthropic ou a OpenAI.
