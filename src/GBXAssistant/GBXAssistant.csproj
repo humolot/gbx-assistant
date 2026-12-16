@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>GBXAssistant</RootNamespace>
+    <AssemblyName>GBXAssistant</AssemblyName>
+    <ApplicationIcon>Assets\gbx.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>GBX Assistant</Product>
+    <Company>GBX Studios</Company>
+    <Description>GBX Assistant - voice and screen assistant for Windows</Description>
+    <Authors>GBX Studios</Authors>
+    <Copyright>GBX Studios - Panama</Copyright>
+    <Version>0.3.0</Version>
+    <RepositoryUrl>https://github.com/humolot/gbx-assistant</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\gbx.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Speech to text (local) -->
+    <PackageReference Include="Whisper.net" Version="*" />
+    <PackageReference Include="Whisper.net.Runtime" Version="*" />
+    <!-- Microphone capture -->
+    <PackageReference Include="NAudio.WinMM" Version="2.*" />
+    <!-- Windows voices (SAPI) -->
+    <PackageReference Include="System.Speech" Version="*" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,146 @@
+<Window x:Class="GBXAssistant.Panel.CommandPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GBX Assistant"
+        Width="688" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False"
+        WindowStartupLocation="Manual"
+        FontFamily="{StaticResource UiFont}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal"
+        Deactivated="Window_Deactivated"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Border x:Name="Card" Margin="24" CornerRadius="18"
+            Background="{StaticResource PanelBg}" BorderBrush="{StaticResource PanelBorder}" BorderThickness="1"
+            Padding="18,16,18,14">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.55" Color="Black"/>
+        </Border.Effect>
+        <Border.RenderTransform>
+            <TranslateTransform x:Name="CardShift"/>
+        </Border.RenderTransform>
+
+        <StackPanel>
+            <!-- Header -->
+            <Grid Margin="2,0,2,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Path Data="{StaticResource GbxBodyGeometry}" Width="15" Height="15" Stretch="Uniform"
+                          Fill="{StaticResource AccentGradient}" VerticalAlignment="Center"/>
+                    <TextBlock Text="GBX Assistant" Margin="9,0,0,0" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="StateDot" Width="6" Height="6" Fill="#52525B" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StateText" Text="Ready" Margin="6,0,12,0" FontSize="12"
+                               Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                    <Border Style="{StaticResource Chip}" Cursor="Hand" MouseLeftButtonUp="ModelChip_Click"
+                            ToolTip="Change model">
+                        <TextBlock x:Name="ModelText" Text="Haiku 5.5" FontSize="11"
+                                   Foreground="{StaticResource TextSecondary}"/>
+                    </Border>
+                    <Button Style="{StaticResource CircleButton}" Width="28" Height="28" Margin="6,0,0,0"
+                            Background="Transparent" Click="Settings_Click" ToolTip="Settings">
+                        <Path Data="M 8,5.2 A 2.8,2.8 0 1 0 8.01,5.2 Z M 8,0.8 L 8,2.6 M 8,13.4 L 8,15.2 M 0.8,8 L 2.6,8 M 13.4,8 L 15.2,8 M 2.9,2.9 L 4.2,4.2 M 11.8,11.8 L 13.1,13.1 M 2.9,13.1 L 4.2,11.8 M 11.8,4.2 L 13.1,2.9"
+                              Stroke="#A1A1AA" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Width="15" Height="15" Stretch="Uniform"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Prompt -->
+            <Border x:Name="PromptCard" CornerRadius="14" Background="{StaticResource InputBg}"
+                    BorderBrush="{StaticResource InputBorder}" BorderThickness="1" Padding="14,8,8,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid VerticalAlignment="Center" MinHeight="36">
+                        <TextBlock x:Name="Placeholder" Text="Ask anything, or tell me what to do on your screen"
+                                   Foreground="{StaticResource TextMuted}" FontSize="15" IsHitTestVisible="False"
+                                   VerticalAlignment="Center" Margin="2,0,0,0"/>
+                        <TextBox x:Name="Prompt" Style="{StaticResource PromptBox}" VerticalAlignment="Center"
+                                 TextChanged="Prompt_TextChanged"
+                                 GotKeyboardFocus="Prompt_FocusChanged" LostKeyboardFocus="Prompt_FocusChanged"/>
+                    </Grid>
+
+                    <Button x:Name="MicButton" Grid.Column="1" Style="{StaticResource CircleButton}"
+                            Background="#26262C" Margin="8,0,0,0" Click="Mic_Click" ToolTip="Talk  (Ctrl+Alt+V)">
+                        <Path Data="M 6,1 A 3,3 0 0 1 9,4 L 9,9 A 3,3 0 0 1 3,9 L 3,4 A 3,3 0 0 1 6,1 Z M 0.5,8.5 A 5.5,5.5 0 0 0 11.5,8.5 M 6,14 L 6,16.5"
+                              Stroke="White" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Width="12" Height="17" Stretch="Uniform"/>
+                    </Button>
+
+                    <Button Grid.Column="2" Style="{StaticResource CircleButton}"
+                            Background="{StaticResource AccentGradient}" Margin="8,0,0,0" Click="Send_Click" ToolTip="Send">
+                        <Path Data="M 6,13 L 6,1 M 1,6 L 6,1 L 11,6"
+                              Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round" Width="12" Height="14" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Activity -->
+            <TextBlock Text="ACTIVITY" Margin="4,16,0,8" FontSize="10.5" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextMuted}"/>
+            <Grid>
+                <TextBlock x:Name="EmptyText" Text="Nothing yet. Your requests and actions will show up here."
+                           Foreground="{StaticResource TextMuted}" FontSize="12.5" Margin="4,0,0,4"/>
+                <ScrollViewer x:Name="ActivityScroll" MaxHeight="260" VerticalScrollBarVisibility="Hidden"
+                              HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <ItemsControl x:Name="ActivityList" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="4,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="14"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Width="5" Height="5" Fill="{Binding DotBrush}" VerticalAlignment="Top"
+                                             HorizontalAlignment="Left" Margin="0,7,0,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Text}" Foreground="{Binding TextBrush}"
+                                               FontSize="{Binding FontSize}" TextWrapping="Wrap" LineHeight="19"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Time}" Foreground="{StaticResource TextMuted}"
+                                               FontSize="11" Margin="12,1,0,0" VerticalAlignment="Top"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Footer -->
+            <Border Height="1" Background="{StaticResource Divider}" Margin="0,12,0,10"/>
+            <StackPanel Orientation="Horizontal">
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Enter" Style="{StaticResource KeycapText}"/></Border>
+                <TextBlock Text="send" Style="{StaticResource HintText}"/>
+
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Ctrl" Style="{StaticResource KeycapText}"/></Border>
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Alt" Style="{StaticResource KeycapText}"/></Border>
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Space" Style="{StaticResource KeycapText}"/></Border>
+                <TextBlock Text="open or close" Style="{StaticResource HintText}"/>
+
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Ctrl" Style="{StaticResource KeycapText}"/></Border>
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Alt" Style="{StaticResource KeycapText}"/></Border>
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="V" Style="{StaticResource KeycapText}"/></Border>
+                <TextBlock Text="talk" Style="{StaticResource HintText}"/>
+
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Esc" Style="{StaticResource KeycapText}"/></Border>
+                <Border Style="{StaticResource Keycap}"><TextBlock Text="Esc" Style="{StaticResource KeycapText}"/></Border>
+                <TextBlock Text="stop" Style="{StaticResource HintText}"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

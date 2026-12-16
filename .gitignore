@@ -1,0 +1,32 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+*.exe
+*.dll
+*.pdb
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+
+# NuGet
+*.nupkg
+packages/
+
+# Local data and secrets (the app stores these in %AppData%, never in the repo)
+settings.json
+*.env
+.env*
+models/
+*.bin
+log.txt
+
+# OS
+Thumbs.db
+.DS_Store
